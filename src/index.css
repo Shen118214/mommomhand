@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg-washi: #faf6f0;
+  --bg-surface: #fffdfa;
+  --bg-linen: #f2ebe0;
+  --bg-footer: #ffffff;
+  --wood-deep: #5c4938;
+  --wood-hover: #47382b;
+  --ink-primary: #2e2722;
+  --ink-umber: #634d3e;
+  --ink-muted: #8f8174;
+  --accent-terracotta: #8f5a3c;
+  --accent-moss: #5e6b52;
+  --hairline: #e6ddd1;
+  --hairline-strong: #d4c7b7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-washi);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: "Noto Sans TC", "Mulish", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-washi);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Subtle warm washi paper grain texture */
+  background-image:
+    radial-gradient(rgba(92, 73, 56, 0.028) 1px, transparent 0),
+    radial-gradient(rgba(92, 73, 56, 0.018) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.font-serif-jp {
+  font-family: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-editorial-en {
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+}
+
+.font-ui-en {
+  font-family: "Mulish", "Noto Sans TC", sans-serif;
+}
+
+/* Editorial nav underline hover effect (Akti-inspired restraint) */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--wood-deep);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* Gentle fade transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-right {
+  animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-washi);
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc3b3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89986;
+}
